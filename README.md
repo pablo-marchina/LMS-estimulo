@@ -1,3 +1,15 @@
+# Estímulo — Learning Management Platform
+
+Learning management system for entrepreneurial development journeys, participant experiences and administrative operations.
+
+**Engineering focus:** Next.js/TypeScript, PostgreSQL migrations, Supabase adapters, role-based authorization, row-level security, auditability and asynchronous integration contracts.
+
+**Technical reading:** [project index](PROJECT_INDEX.md) · [architecture overview](docs/architecture/ARCHITECTURE_OVERVIEW.md) · [portability](docs/operations/PORTABILITY.md).
+
+This is an overview of the already documented project; it does not assert personal ownership, production adoption or authorization to disclose institutional data.
+
+---
+
 # Plataforma Estímulo
 
 LMS para operar jornadas de desenvolvimento empreendedor, administrar conteúdo e atividades e produzir evidências educacionais e operacionais com governança.
