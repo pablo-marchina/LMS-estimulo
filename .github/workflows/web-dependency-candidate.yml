@@ -1,0 +1,52 @@
+name: Isolated web dependency remediation
+on:
+  push:
+    branches: [docs/recruitment-portfolio-v1]
+    paths: ['.github/workflows/web-dependency-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.ref == 'refs/heads/docs/recruitment-portfolio-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APP_ENV: test
+      PLATFORM_RUNTIME_PROVIDER: supabase
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-public-key
+      SUPABASE_SERVICE_ROLE_KEY: ci-placeholder-service-key
+      CPF_ENCRYPTION_KEY: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+      CPF_LOOKUP_HMAC_KEY: ZmVkY2JhOTg3NjU0MzIxMGZlZGNiYTk4NzY1NDMyMTA=
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.1'
+      - name: Resolve explicit patched candidates
+        run: |
+          test "$(npm --version)" = "10.9.8"
+          npm pkg set dependencies.next=16.5.1 dependencies.zod=4.6.7 --workspace apps/web
+          npm pkg set overrides.sharp=0.35.5 overrides.source-map-js=1.3.0
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Validate dependency contract and build
+        run: |
+          npm run validate:dependency-lock
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ls --all
+          npm audit --omit=dev --audit-level=high
+          npm run typecheck:web
+          npm run build:web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-web-dependency-candidate
+          path: |
+            package.json
+            package-lock.json
+            apps/web/package.json
+          if-no-files-found: error
+          retention-days: 7

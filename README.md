@@ -8,6 +8,21 @@ Learning management system for entrepreneurial development journeys, participant
 
 This is an overview of the already documented project; it does not assert personal ownership, production adoption or authorization to disclose institutional data.
 
+## Product engineering evidence
+
+```mermaid
+flowchart LR
+ A[Participant and administration journeys] --> B[Domain services and authorization]
+ B --> C[PostgreSQL migrations and audit]
+ C --> D[Transactional outbox]
+ D --> E[Destination-neutral integration]
+```
+
+The project documents participant and administration workflows, row-level security, role-based access, portability and provider adapters. Database replay and dependency checks remain distinct from feature completeness. No measured adoption or production scale is implied.
+
+[Project index](PROJECT_INDEX.md) · [Architecture](docs/architecture/ARCHITECTURE_OVERVIEW.md) · [Portability](docs/operations/PORTABILITY.md) · [Technical case study](https://pablo-marchina.github.io/case-studies.html#estimulo).
+
+
 ---
 
 # Plataforma Estímulo
