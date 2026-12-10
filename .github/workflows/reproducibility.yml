@@ -163,5 +163,8 @@ jobs:
           psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c "select version();"
           psql "$DATABASE_URL" -X -v ON_ERROR_STOP=1 -c "select name, default_version from pg_available_extensions where name in ('pgcrypto','pg_cron','pg_net','supabase_vault') order by name;"
 
+      - name: Test routine fingerprint comparison
+        run: node --test scripts/database/equivalence/compare-routines.test.mjs
+
       - name: Replay and validate canonical database once
         run: npm run test:database

@@ -158,6 +158,19 @@ select jsonb_build_object(
       group by schemaname
     ) grouped
   ),
+  'routine_fingerprints', (
+    select coalesce(jsonb_agg(
+      jsonb_build_object(
+        'schema', schemaname,
+        'routine', routine_key,
+        'metadata_sha256', encode(digest(metadata::text, 'sha256'), 'hex'),
+        'config_sha256', encode(digest(config::text, 'sha256'), 'hex'),
+        'source_sha256', encode(digest(source, 'sha256'), 'hex')
+      )
+      order by schemaname, routine_key
+    ), '[]'::jsonb)
+    from routine_rows
+  ),
   'audited_routine_sources', (
     select jsonb_agg(
       jsonb_build_object(
